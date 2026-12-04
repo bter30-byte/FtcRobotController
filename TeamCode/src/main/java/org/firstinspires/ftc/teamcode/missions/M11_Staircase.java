@@ -33,11 +33,13 @@ public class M11_Staircase extends LinearOpMode {
         waitForStart();
 
         // Climb all 6 steps
-        for (int step = 1; step < 6; step++) {
+        for (int step = 1; step < 4; step++) {
             telemetry.addData("Step", step);
             telemetry.update();
             driveTile();
             turnLeft();
+            driveTile();
+            turnRight();
         }
     }
 
@@ -47,11 +49,11 @@ public class M11_Staircase extends LinearOpMode {
     }
 
     void turnLeft() {
-        move(-INCHES_PER_QUARTER_TURN, INCHES_PER_QUARTER_TURN);
+        move(-12, 12);
     }
 
     void turnRight() {
-        move(INCHES_PER_QUARTER_TURN, -INCHES_PER_QUARTER_TURN);
+        move(12, -12);
     }
 
     /** Moves each side of the robot this many inches (Lesson 12). */

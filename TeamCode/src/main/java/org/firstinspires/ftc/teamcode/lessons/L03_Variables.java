@@ -61,7 +61,7 @@ public class L03_Variables extends LinearOpMode {
         telemetry.addData("7.0 / 2.0 with doubles", exactShare);
         telemetry.addData("Score", score);
         // + between Strings "glues" them together (called concatenation)
-        telemetry.addLine("Hello from " + robotName + " on team " + teamNumber);
+        telemetry.addLine("Hello from " + "robotname" + " on team " + "teamnumber");
         telemetry.update();
 
         waitForStart();

@@ -56,13 +56,20 @@ public class M09_PickAndPlace extends LinearOpMode {
             rightDrive.setPower((drive - turn) * speed);
 
             // ---- arm: Y raises it, but never past the touch sensor at the top ----
-            if (gamepad1.y && armTop.isPressed()) {
+
+            // TouchSensor armTop = hardwareMap.get(TouchSensor.class, "touch_sensor");
+
+            if (gamepad1.y && !armTop.isPressed()) {
                 arm.setPower(0.5);
             } else if (gamepad1.a) {
                 arm.setPower(-0.4);
             } else {
                 arm.setPower(0);
             }
+
+//            if(gamepad1.y){
+//                arm.setPower(0.5);
+//            }
 
             // ---- claw: each TAP of B switches between open and closed ----
             if (gamepad1.b) {

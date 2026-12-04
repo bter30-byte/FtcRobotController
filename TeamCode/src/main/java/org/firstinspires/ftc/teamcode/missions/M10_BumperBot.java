@@ -30,20 +30,51 @@ public class M10_BumperBot extends LinearOpMode {
         ElapsedTime timer = new ElapsedTime();
 
         // Drive forward until the bumper is pressed (give up after 6 seconds, just in case)
+
+
+
+        boolean b = !(bumper.isPressed());
+
         leftDrive.setPower(0.4);
         rightDrive.setPower(0.4);
-        while (opModeIsActive() && bumper.isPressed() && timer.seconds() < 6) {
-            telemetry.addData("Looking for the wall", "%.1f seconds", timer.seconds());
-            telemetry.update();
+
+        if (!bumper.isPressed()); {
+
+            sleep (4000);
+        }
+        if (bumper.isPressed()){
+
+            leftDrive.setPower(-0.4);
+            rightDrive.setPower(-0.4);
+
+            sleep(1750);
+
+            leftDrive.setPower(0);
+            rightDrive.setPower(0);
         }
 
+//        while (opModeIsActive() && bumper.isPressed() && timer.seconds() < 6) {
+//            telemetry.addData("Looking for the wall", "%.1f seconds", timer.seconds());
+//            telemetry.update();
+//
+//            leftDrive.setPower(0.4);
+//            rightDrive.setPower(0.4);
+//            sleep(1500);
+//
+//            leftDrive.setPower(0);
+//            rightDrive.setPower(0);
+//        }
+
+
+
+//        if (bumper.isPressed()) {
+//
+//        }
+
         // Back up for 1.5 seconds
-        leftDrive.setPower(0.4);
-        rightDrive.setPower(0.4);
-        sleep(1500);
+
 
         // Stop
-        leftDrive.setPower(0);
-        rightDrive.setPower(0);
+
     }
 }

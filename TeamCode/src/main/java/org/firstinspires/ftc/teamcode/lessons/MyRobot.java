@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.lessons;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 // Imports you will probably need. Delete the // in front of each one when you use it.
 // (Or type the class name and press Alt+Enter, or Option+Return on a Mac: Android Studio adds the import for you.)
@@ -26,7 +28,6 @@ public class MyRobot {
     private final LinearOpMode opMode;
 
     // ---------- 1. DEVICES: one private field for each device in YOUR configuration ----------
-
 
     public MyRobot(LinearOpMode opMode) {
         this.opMode = opMode;

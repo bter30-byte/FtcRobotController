@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class M13_SpecialDelivery extends LinearOpMode {
 
     static final double CLAW_OPEN = 0.3;
-    static final double CLAW_CLOSED = 0.7;
+    static final double CLAW_CLOSED = -0.7;
 
     @Override
     public void runOpMode() {
@@ -49,6 +49,7 @@ public class M13_SpecialDelivery extends LinearOpMode {
         rightDrive.setPower(0);
 
         // Leave the block in the box and back away
+        claw.setPosition(0.7);
         leftDrive.setPower(-0.3);
         rightDrive.setPower(-0.3);
         sleep(800);

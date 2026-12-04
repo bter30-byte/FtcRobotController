@@ -78,7 +78,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
  * Finally, choose the two correct parameters to define how your AndyMark IMU is mounted and edit
  * this OpMode to use those parameters.
  */
-@TeleOp(name = "Sensor: AndyMark IMU Orthogonal", group = "Sensor")
+@TeleOp(name = "BenMasonKai", group = "TeleOp")
 @Disabled   // Comment this out to add to the OpMode list
 public class SensorAndyMarkIMUOrthogonal extends LinearOpMode
 {
@@ -140,5 +140,6 @@ public class SensorAndyMarkIMUOrthogonal extends LinearOpMode
             telemetry.addData("Roll (Y) velocity", "%.2f Deg/Sec", angularVelocity.yRotationRate);
             telemetry.update();
         }
+        //return 0;
     }
 }

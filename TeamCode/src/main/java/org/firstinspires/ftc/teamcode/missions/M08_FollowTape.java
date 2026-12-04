@@ -21,8 +21,8 @@ import com.qualcomm.robotcore.hardware.SwitchableLight;
 @Autonomous(name = "M08 Follow the Tape", group = "Missions")
 public class M08_FollowTape extends LinearOpMode {
 
-    static final double BLACK_THRESHOLD = 0.5;    // halfway between floor and tape
-    static final double BASE_POWER = 0.3;         // how fast to go forward
+    static final double BLACK_THRESHOLD = 0.05;    // halfway between floor and tape
+    static final double BASE_POWER = 0.05;         // how fast to go forward
     static final double STEER_POWER = 0.03;       // how hard to correct
 
     @Override

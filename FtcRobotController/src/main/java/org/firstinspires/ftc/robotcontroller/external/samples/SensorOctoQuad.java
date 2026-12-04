@@ -136,6 +136,7 @@ public class SensorOctoQuad extends LinearOpMode {
             telemetry.addData("Perp  P", "%7d   V :%6d CPS ", posPerp, velPerp);
             telemetry.update();
         }
+
     }
 
     private void readOdometryPods() {

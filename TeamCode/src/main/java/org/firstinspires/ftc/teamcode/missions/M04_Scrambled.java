@@ -24,25 +24,25 @@ public class M04_Scrambled extends LinearOpMode {
         DcMotor rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
         leftDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        // stop
-        leftDrive.setPower(0);
-        rightDrive.setPower(0);
+        waitForStart();
 
-        // drive to the box
+        // drive through the gate
         leftDrive.setPower(0.5);
         rightDrive.setPower(0.5);
-        sleep(2350);
-
-        waitForStart();
+        sleep(4200);
 
         // turn right
         leftDrive.setPower(0.5);
         rightDrive.setPower(-0.5);
         sleep(600);
 
-        // drive through the gate
+        // drive to the box
         leftDrive.setPower(0.5);
         rightDrive.setPower(0.5);
-        sleep(4200);
+        sleep(2320);
+
+        // stop
+        leftDrive.setPower(0);
+        rightDrive.setPower(0);
     }
 }

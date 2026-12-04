@@ -26,6 +26,7 @@ public class M03_SquareDance extends LinearOpMode {
         waitForStart();
 
         // Side 1: drive forward
+        for (int count = 0; count < 4; count++) {
         leftDrive.setPower(0.5);
         rightDrive.setPower(0.5);
         sleep(2400);
@@ -33,16 +34,18 @@ public class M03_SquareDance extends LinearOpMode {
         // Turn left
         leftDrive.setPower(-0.5);
         rightDrive.setPower(0.5);
-        sleep(600);
+        sleep(583);}
 
-        // Side 2: ???
+       leftDrive.setPower(0);
+        rightDrive.setPower(0);
+        // Side 2: drive forward
 
         // Side 3: ???
 
         // Side 4: ???
 
         // Stop
-        leftDrive.setPower(0);
-        rightDrive.setPower(0);
+        //leftDrive.setPower(0);
+        //rightDrive.setPower(0);
     }
 }
