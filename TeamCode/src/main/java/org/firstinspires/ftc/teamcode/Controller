@@ -1,0 +1,57 @@
+package org.firstinspires.ftc.teamcode;
+
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.SwitchableLight;
+
+@TeleOp(name = "Controller", group = "TeleOp")
+public class Controller extends LinearOpMode {
+
+    @Override
+    public void runOpMode() {
+        DcMotor leftDrive = hardwareMap.get(DcMotor.class, "LeftMotor");
+        DcMotor rightDrive = hardwareMap.get(DcMotor.class, "RightMotor");
+        leftDrive.setDirection(DcMotor.Direction.REVERSE);
+        Servo clawServo = hardwareMap.get(Servo.class, "Hook");
+
+        double maxSpeed = 0.5;
+
+        waitForStart();
+
+        // Everything inside this loop runs over and over, many times a second, until STOP.
+        while (opModeIsActive()) {
+            // Pushing a stick UP gives a NEGATIVE number, so we flip it with a minus sign.
+            double leftPower = -gamepad2.left_stick_y * maxSpeed;
+            double rightPower = -gamepad2.right_stick_y * maxSpeed;
+            double servoClosed = .3;
+            double servoOpen = .7;
+            double servoStop = .5;
+
+            leftDrive.setPower(leftPower);
+            rightDrive.setPower(rightPower);
+            if(gamepad2.x)
+            {
+               clawServo.setPosition(servoClosed);
+               sleep(75);
+               clawServo.setPosition(servoStop);
+            }
+            if (gamepad2.a)
+            {
+                clawServo.setPosition(servoOpen);
+                sleep(75);
+                clawServo.setPosition(servoStop);
+            }
+
+
+            telemetry.addData("Left power", leftPower);
+            telemetry.addData("Right power", rightPower);
+            telemetry.addData("Servo: %.2f", clawServo.getPosition());
+            telemetry.update();
+        }
+    }
+}
